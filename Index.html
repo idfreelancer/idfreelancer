@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ID Freelancer — Servicios</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --gold: #C9A84C;
+  --gold-l: #E8C97A;
+  --gold-d: #8B6914;
+  --gold-dim: rgba(201,168,76,0.12);
+  --gold-line: rgba(201,168,76,0.25);
+  --black: #080808;
+  --s1: #111111;
+  --s2: #181818;
+  --border: #242424;
+  --white: #F5F0E8;
+  --dim: rgba(245,240,232,0.55);
+  --faint: rgba(245,240,232,0.2);
+  --web: #7B9EA8;
+  --ads: #9B7BB8;
+  --green: #4ade80;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 280px; height: 280px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.logo-wrap {
+  width: 72px; height: 72px;
+  border-radius: 16px;
+  background: var(--s1);
+  border: 1px solid var(--gold-line);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A, #C9A84C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  box-shadow: 0 0 0 1px var(--gold-line);
+  background-color: var(--s1);
+  background-size: 200%;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer { to { background-position: 200% center; } }
+
+.logo-wrap span {
+  background: linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.agency-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  line-height: 1;
+  background: linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A, #C9A84C);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+  margin-bottom: 0.3rem;
+}
+
+.agency-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 1rem;
+}
+
+.hero-desc {
+  font-size: 0.88rem;
+  color: var(--dim);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.markets {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.market-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 100px;
+  background: var(--s1);
+  border: 1px solid var(--border);
+  color: var(--dim);
+  letter-spacing: 0.06em;
+}
+
+/* ── CTA BUTTONS ── */
+.cta-section {
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.cta-primary {
+  background: linear-gradient(135deg, var(--gold-d), var(--gold), var(--gold-l));
+  color: var(--black);
+}
+
+.cta-primary:active { transform: scale(0.98); }
+
+.cta-secondary {
+  background: var(--s1);
+  color: var(--white);
+  border: 1px solid var(--border);
+}
+
+.cta-secondary:active { background: var(--s2); }
+
+.cta-whatsapp {
+  background: #1a3a1a;
+  color: #4ade80;
+  border: 1px solid #2a5a2a;
+}
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+  padding: 0 1.5rem;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.sec-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── SERVICE CARDS ── */
+.services {
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.service-card {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.service-card:active { border-color: var(--gold-line); }
+
+.service-header {
+  padding: 1rem 1.2rem 0.8rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.service-icon-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.service-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.service-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+.s-web .service-type  { color: var(--web); }
+.s-social .service-type { color: var(--gold); }
+.s-ads .service-type  { color: var(--ads); }
+
+.service-price-block { text-align: right; flex-shrink: 0; }
+.service-from { font-family: 'JetBrains Mono', monospace; font-size: 0.52rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
+.service-price { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 700; line-height: 1.1; }
+.s-web .service-price  { color: var(--web); }
+.s-social .service-price { color: var(--gold); }
+.s-ads .service-price  { color: var(--ads); }
+
+.service-divider { height: 1px; background: var(--border); margin: 0 1.2rem; }
+
+.service-body { padding: 0.8rem 1.2rem 1rem; }
+.service-desc { font-size: 0.75rem; color: var(--dim); line-height: 1.6; font-weight: 300; margin-bottom: 0.7rem; }
+
+.service-items { list-style: none; display: grid; gap: 0.3rem; }
+.service-items li {
+  font-size: 0.72rem;
+  color: var(--dim);
+  padding-left: 0.9rem;
+  position: relative;
+  line-height: 1.4;
+}
+
+.s-web   .service-items li::before { content:'→'; position:absolute; left:0; color:var(--web); font-size:0.6rem; }
+.s-social .service-items li::before { content:'→'; position:absolute; left:0; color:var(--gold); font-size:0.6rem; }
+.s-ads   .service-items li::before { content:'→'; position:absolute; left:0; color:var(--ads); font-size:0.6rem; }
+
+/* ── PRICING GRID ── */
+.pricing-grid {
+  padding: 0 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.price-table {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.pt-header {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, auto);
+  gap: 0;
+  background: var(--s2);
+  border-bottom: 1px solid var(--border);
+}
+
+.pt-th {
+  padding: 0.6rem 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.pt-th:first-child { text-align: left; color: var(--dim); }
+.pt-th.es { color: #C0392B; }
+.pt-th.mx { color: #27AE60; }
+.pt-th.sv { color: #2980B9; }
+
+.pt-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, auto);
+  border-bottom: 1px solid var(--border);
+}
+.pt-row:last-child { border-bottom: none; }
+.pt-row.highlight { background: var(--gold-dim); }
+
+.pt-cell {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.7rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pt-cell:first-child {
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 0.72rem;
+  color: var(--white);
+  font-weight: 500;
+}
+.pt-cell.price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.pt-star {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.48rem;
+  padding: 0.15rem 0.4rem;
+  background: var(--gold);
+  color: var(--black);
+  border-radius: 2px;
+  font-weight: 700;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+/* ── PROCESS ── */
+.process {
+  padding: 0 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.process-steps { display: grid; gap: 0; }
+
+.process-step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 0.8rem;
+  padding-bottom: 1.2rem;
+  position: relative;
+}
+
+.process-step:last-child { padding-bottom: 0; }
+
+.step-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.step-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-line);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.step-line {
+  width: 1px;
+  flex: 1;
+  background: var(--border);
+  margin-top: 4px;
+}
+
+.process-step:last-child .step-line { display: none; }
+
+.step-content { padding-top: 0.4rem; }
+.step-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; }
+.step-desc { font-size: 0.72rem; color: var(--dim); line-height: 1.5; font-weight: 300; }
+.step-price { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700; color: var(--gold); margin-top: 0.25rem; }
+
+/* ── FREE OFFER ── */
+.free-offer {
+  margin: 0 1.5rem 2rem;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  padding: 1.2rem 1.3rem;
+  text-align: center;
+}
+
+.free-offer-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.free-offer-title { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.3rem; color: var(--gold); margin-bottom: 0.4rem; }
+.free-offer-desc { font-size: 0.78rem; color: var(--dim); line-height: 1.6; font-weight: 300; margin-bottom: 1rem; }
+
+.free-offer-btn {
+  display: block;
+  background: var(--gold);
+  color: var(--black);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: opacity 0.2s;
+}
+
+.free-offer-btn:active { opacity: 0.85; }
+
+/* ── FOOTER ── */
+.footer {
+  padding: 1.5rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  background: linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.3rem;
+}
+
+.footer-markets { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.footer-email { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--dim); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="logo-wrap"><span>ID</span></div>
+  <div class="agency-name">ID Freelancer</div>
+  <div class="agency-tag">Agencia Digital · Restaurantes</div>
+  <p class="hero-desc">Ayudamos a restaurantes a tener presencia digital que trae clientes de verdad. Web, redes y publicidad — gestionado con IA.</p>
+  <div class="markets">
+    <span class="market-pill">🇪🇸 España</span>
+    <span class="market-pill">🇲🇽 México</span>
+    <span class="market-pill">🇸🇻 El Salvador</span>
+  </div>
+</div>
+
+<!-- CTAs -->
+<div class="cta-section">
+  <a href="https://wa.me/34627652010?text=Hola%2C%20quiero%20un%20análisis%20gratuito%20de%20mi%20restaurante" class="cta-btn cta-whatsapp">
+    💬 Análisis gratuito por WhatsApp
+  </a>
+  <a href="mailto:dfreelancer2026@gmail.com" class="cta-btn cta-secondary">
+    ✉️ dfreelancer2026@gmail.com
+  </a>
+</div>
+
+<!-- SERVICES -->
+<div class="sec-label">Nuestros servicios</div>
+<div class="services">
+
+  <!-- WEB -->
+  <div class="service-card s-web">
+    <div class="service-header">
+      <div class="service-icon-title">
+        <div class="service-icon">🌐</div>
+        <div>
+          <div class="service-name">Presencia Web</div>
+          <div class="service-type">Pago único · Entrega en 2 semanas</div>
+        </div>
+      </div>
+      <div class="service-price-block">
+        <div class="service-from">Desde</div>
+        <div class="service-price">$300</div>
+      </div>
+    </div>
+    <div class="service-divider"></div>
+    <div class="service-body">
+      <p class="service-desc">Tu restaurante aparece en Google cuando alguien busca tu tipo de cocina en tu ciudad. Sin web o con una web mala, pierdes reservas cada día.</p>
+      <ul class="service-items">
+        <li>Landing Page o Web Completa en Webflow</li>
+        <li>SEO local — aparecer en Google</li>
+        <li>Menú digital, reservas y WhatsApp</li>
+        <li>100% responsive para móvil</li>
+        <li>Mantenimiento mensual opcional</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA -->
+  <div class="service-card s-social">
+    <div class="service-header">
+      <div class="service-icon-title">
+        <div class="service-icon">📱</div>
+        <div>
+          <div class="service-name">Social Media</div>
+          <div class="service-type">Retainer mensual · Sin permanencia</div>
+        </div>
+      </div>
+      <div class="service-price-block">
+        <div class="service-from">Desde</div>
+        <div class="service-price">$200<span style="font-size:0.55rem;font-weight:400;">/mes</span></div>
+      </div>
+    </div>
+    <div class="service-divider"></div>
+    <div class="service-body">
+      <p class="service-desc">Gestión completa de Instagram y Facebook. Tú te dedicas al restaurante — nosotros a que la gente lo descubra.</p>
+      <ul class="service-items">
+        <li>Posts, Reels y Stories semanales</li>
+        <li>Diseño con identidad del restaurante</li>
+        <li>Gestión de comentarios y DMs</li>
+        <li>Calendario editorial mensual</li>
+        <li>Reporte mensual con métricas</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- META ADS -->
+  <div class="service-card s-ads">
+    <div class="service-header">
+      <div class="service-icon-title">
+        <div class="service-icon">📣</div>
+        <div>
+          <div class="service-name">Meta Ads</div>
+          <div class="service-type">Gestión de campañas · FB + IG</div>
+        </div>
+      </div>
+      <div class="service-price-block">
+        <div class="service-from">Gestión desde</div>
+        <div class="service-price">$200<span style="font-size:0.55rem;font-weight:400;">/mes</span></div>
+      </div>
+    </div>
+    <div class="service-divider"></div>
+    <div class="service-body">
+      <p class="service-desc">Campañas de publicidad en Facebook e Instagram. El presupuesto de pauta lo paga el cliente directamente a Meta — nosotros gestionamos todo.</p>
+      <ul class="service-items">
+        <li>Diseño de anuncios y copy</li>
+        <li>Segmentación de audiencias local</li>
+        <li>A/B testing de creatividades</li>
+        <li>Optimización semanal</li>
+        <li>Reporte de resultados</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+
+
+<!-- PROCESS -->
+<div class="sec-label">Cómo funciona</div>
+<div class="process">
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-left">
+        <div class="step-num">01</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Análisis gratuito</div>
+        <div class="step-desc">Revisamos tu web, redes y publicidad. Te decimos exactamente qué está fallando y qué mejoraría en 48 horas. Sin costo.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-left">
+        <div class="step-num">02</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Propuesta personalizada</div>
+        <div class="step-desc">Una sola página con lo que necesitas, lo que incluye y el precio fijo. Sin letra pequeña.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-left">
+        <div class="step-num">03</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Arrancamos en 48h</div>
+        <div class="step-desc">Firma el contrato hoy — los primeros entregables en 48 horas. Sin tiempos de espera.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-left">
+        <div class="step-num">04</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Resultados medibles</div>
+        <div class="step-desc">Reporte mensual con métricas reales. Sin permanencia — cancelas cuando quieras.</div>
+        <div class="step-price">Sin permanencia mínima ✓</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FREE OFFER -->
+<div class="free-offer">
+  <div class="free-offer-icon">🎁</div>
+  <div class="free-offer-title">Análisis digital gratuito</div>
+  <p class="free-offer-desc">Revisamos tu web, Instagram y Facebook y te decimos exactamente qué está costándote clientes ahora mismo. En 24 horas. Sin compromiso.</p>
+  <a href="https://wa.me/34627652010?text=Hola%2C%20quiero%20el%20análisis%20gratuito%20de%20mi%20restaurante" class="free-offer-btn">
+    Quiero mi análisis gratis →
+  </a>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-logo">ID Freelancer</div>
+  <div class="footer-markets">🇪🇸 · 🇲🇽 · 🇸🇻</div>
+  <div class="footer-email">dfreelancer2026@gmail.com</div>
+</div>
+
+</body>
+</html>
